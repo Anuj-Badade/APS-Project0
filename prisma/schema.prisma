@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  email     String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+  reservations Reservation[]
+}
+
+model Employee {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+  name     String
+  role     String @default("SERVER")
+  active   Boolean @default(true)
+}
+
+model Table {
+  id        String   @id @default(cuid())
+  number    Int      @unique
+  qrCode    String   @unique
+  capacity  Int      @default(4)
+  status    String   @default("AVAILABLE")
+  section   String?
+  orders    Order[]
+  reservations Reservation[]
+}
+
+model Category {
+  id           String     @id @default(cuid())
+  name         String
+  displayOrder Int       @default(0)
+  active       Boolean    @default(true)
+  items        MenuItem[]
+}
+
+model MenuItem {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  price           Float
+  categoryId      String
+  category        Category  @relation(fields: [categoryId], references: [id])
+  image          String?
+  available      Boolean  @default(true)
+  preparationTime Int     @default(15)
+  orderItems     OrderItem[]
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  tableId       String?
+  table         Table?     @relation(fields: [tableId], references: [id])
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id])
+  type          String      @default("DINE_IN")
+  status        String      @default("PENDING")
+  totalAmount   Float       @default(0)
+  paymentMethod String?
+  paymentStatus String     @default("PENDING")
+  createdAt     DateTime    @default(now())
+  completedAt   DateTime?
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String
+  menuItem  MenuItem @relation(fields: [menuItemId], references: [id])
+  quantity  Int      @default(1)
+  unitPrice Float
+  notes     String?
+  status    String   @default("PENDING")
+}
+
+model Reservation {
+  id         String   @id @default(cuid())
+  userId     String
+  user      User     @relation(fields: [userId], references: [id])
+  tableId   String?
+  table     Table?   @relation(fields: [tableId], references: [id])
+  date      DateTime
+  partySize Int
+  status    String   @default("PENDING")
+  notes     String?
+}

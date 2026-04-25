@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #FF6B35;
+  --secondary: #2D3436;
+  --accent: #00B894;
+  --background: #F8F9FA;
+  --surface: #FFFFFF;
+  --error: #E74C3C;
+  --warning: #F39C12;
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  color: var(--secondary);
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-primary to-orange-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg hover:scale-[1.02] transition-all duration-200;
+}
+
+.btn-secondary {
+  @apply bg-gradient-to-r from-secondary to-gray-700 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transition-all duration-200;
+}
+
+.card {
+  @apply bg-white rounded-2xl shadow-md p-6 border border-gray-100;
+}
+
+.card-hover {
+  @apply hover:shadow-xl hover:-translate-y-1 transition-all duration-300;
+}
+
+.input {
+  @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all;
+}
+
+.status-badge {
+  @apply px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide;
+}
+
+.status-pending {
+  @apply bg-amber-100 text-amber-700;
+}
+
+.status-preparing {
+  @apply bg-blue-100 text-blue-700;
+}
+
+.status-ready {
+  @apply bg-green-100 text-green-700;
+}
+
+.status-completed {
+  @apply bg-gray-100 text-gray-600;
+}
+
+.nav-item {
+  @apply px-4 py-2 rounded-xl transition-all duration-200;
+}
+
+.nav-item.active {
+  @apply bg-primary text-white shadow-md;
+}
+
+.table-card {
+  @apply relative overflow-hidden;
+}
+
+.table-card::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #FF6B35 0%, #ff8f5e 100%);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
