@@ -1,5 +1,6 @@
 {
-  "/takeaway/page": "app/takeaway/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/page": "app/page.js",
-  "/api/trpc/[trpc]/route": "app/api/trpc/[trpc]/route.js"
+  "/api/trpc/[trpc]/route": "app/api/trpc/[trpc]/route.js",
+  "/admin/login/page": "app/admin/login/page.js"
 }

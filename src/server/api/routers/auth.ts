@@ -32,7 +32,17 @@ export const authRouter = router({
       if (!valid) {
         throw new Error('Invalid credentials')
       }
-      return { success: true, employee: { ...employee, password: undefined } }
+      // Return success with employee data (no password)
+      return { 
+        success: true, 
+        employee: { 
+          id: employee.id,
+          email: employee.email,
+          name: employee.name,
+          role: employee.role,
+          active: employee.active
+        } 
+      }
     }),
 
   registerStaff: protectedProcedure
